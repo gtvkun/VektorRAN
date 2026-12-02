@@ -1,5 +1,5 @@
 """Equivalente a parameters.SchedulerGroupingParameters (Vienna 5G SL Simulator)."""
-from ._stubs import SchedulerUserGrouping
+from .setting.scheduler_user_grouping import SchedulerUserGrouping
 
 class SchedulerGroupingParameters:
     def __init__(self):

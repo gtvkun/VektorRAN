@@ -14,7 +14,9 @@ from typing import Any, Optional
 
 import numpy as np
 
-from ._stubs import ChunkResult, ChunkSimulation, SimulationSetup
+from .chunk_result import ChunkResult
+from .chunk_simulation import ChunkSimulation
+from .simulation_setup import SimulationSetup
 
 
 def _run_chunk(chunk_config: Any, slots_per_chunk: int) -> tuple[Any, int]:
@@ -82,7 +84,7 @@ class ParallelSimulation:
                 self.n_chunks_finished += 1
                 self._report_progress()
 
-        self.simulation_result = self.params.postprocessor.combineResults(
+        self.simulation_result = self.params.postprocessor.combine_results(
             chunk_result_list
         )
         sim_time = time.time() - self.simulation_timer

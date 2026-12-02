@@ -1,6 +1,7 @@
 """Equivalente a parameters.Noma (Vienna 5G SL Simulator)."""
 import warnings
-from ._stubs import MUSTIdx, SpectrumSchedulerType
+from .setting.must_idx import MUSTIdx
+from .setting.spectrum_scheduler_type import SpectrumSchedulerType
 
 class Noma:
     def __init__(self):

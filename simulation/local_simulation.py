@@ -7,7 +7,9 @@ from typing import Any, Optional
 
 import numpy as np
 
-from ._stubs import ChunkResult, ChunkSimulation, SimulationSetup
+from .chunk_result import ChunkResult
+from .chunk_simulation import ChunkSimulation
+from .simulation_setup import SimulationSetup
 
 
 class LocalSimulation:
@@ -34,12 +36,12 @@ class LocalSimulation:
         self.simulation_setup.prepare_simulation()
         self.simulation_setup.check_compatibility()
 
-    def on_report_received(self, data: tuple[int, int]) -> None:
+    def on_report_received(self, data: tuple) -> None:
         """
         Callback chamado por cada chunk ao terminar.
-        data: (i_chunk_0based, n_slots_concluídos)
+        data: (i_chunk_0based, n_slots_concluídos[, chunk_finished])
         """
-        i_chunk, finished_slots = data
+        i_chunk, finished_slots = data[0], data[1]
         self.n_slots_finished[i_chunk] = finished_slots
 
         delta = datetime.datetime.now() - self.last_console_output
@@ -57,7 +59,7 @@ class LocalSimulation:
         n_chunks = self.params.time.numberOfChunks
         chunk_result_list: list[Optional[ChunkResult]] = [None] * n_chunks
 
-        def send_report(data: tuple[int, int]) -> None:
+        def send_report(data: tuple) -> None:
             self.on_report_received(data)
 
         for ii in range(n_chunks):
@@ -68,7 +70,7 @@ class LocalSimulation:
             self.n_chunks_finished = ii + 1
 
         # pós-processamento (combina resultados dos chunks)
-        self.simulation_result = self.params.postprocessor.combineResults(
+        self.simulation_result = self.params.postprocessor.combine_results(
             chunk_result_list
         )
         sim_time = time.time() - self.simulation_timer

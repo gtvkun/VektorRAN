@@ -1,6 +1,9 @@
 """Equivalente a parameters.PathlossModelContainer (Vienna 5G SL Simulator)."""
 import warnings
-from ._stubs import BaseStationType, Indoor, Los, FreeSpace
+from .setting.base_station_type import BaseStationType
+from .setting.indoor import Indoor
+from .setting.los import Los
+from ._stubs import FreeSpace
 
 class PathlossModelContainer:
     def __init__(self):

@@ -1,6 +1,6 @@
 """Equivalente a parameters.SmallScaleParameters (Vienna 5G SL Simulator)."""
 import warnings
-from ._stubs import ChannelModel
+from .setting.channel_model import ChannelModel
 
 class SmallScaleParameters:
     def __init__(self):

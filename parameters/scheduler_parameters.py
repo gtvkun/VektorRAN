@@ -1,6 +1,9 @@
 """Equivalente a parameters.SchedulerParameters (Vienna 5G SL Simulator)."""
 import warnings
-from ._stubs import SchedulerType, SchedulerUserGrouping, MUSTIdx, SpectrumSchedulerType
+from .setting.scheduler_type import SchedulerType
+from .setting.scheduler_user_grouping import SchedulerUserGrouping
+from .setting.must_idx import MUSTIdx
+from .setting.spectrum_scheduler_type import SpectrumSchedulerType
 from .scheduler_grouping_parameters import SchedulerGroupingParameters
 
 class SchedulerParameters:

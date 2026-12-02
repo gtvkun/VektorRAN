@@ -32,8 +32,10 @@ from ._stubs import (
     FullPP,
     OpenStreetMap,
     RayTracing,
-    TransmissionParameters,
 )
+
+# --- Importações da pasta 'parameters/transmission_parameters' ---
+from .transmission_parameters.transmission_parameters import TransmissionParameters
 
 
 class Parameters:
